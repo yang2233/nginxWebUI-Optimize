@@ -1,0 +1,40 @@
+# 运行时数据与本地环境
+.git
+.gitignore
+.gitattributes
+.trae
+.venv
+node_modules
+dist
+.tmp
+.pytest_cache
+pytest-of-*
+data
+data.bak-*
+nginxwebui-upload-*
+.env
+.env.*
+*.log
+
+# 镜像内使用已构建好的前端产物（app/static/ui），不需要源码与开发依赖
+src
+tests
+docs
+package.json
+package-lock.json
+tsconfig.json
+tsconfig.node.json
+vite.config.ts
+env.d.ts
+index.html
+pyproject.toml
+
+# Python 缓存
+**/__pycache__
+**/*.pyc
+
+# 不需要进镜像的仓库文件
+README.md
+docker-compose.yml
+.dockerignore
+.env.example

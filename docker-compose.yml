@@ -1,0 +1,39 @@
+services:
+  nginxwebui:
+    build:
+      context: .
+      args:
+        BASE_IMAGE: ${BASE_IMAGE:-docker.m.daocloud.io/library/python:3.12-slim-trixie}
+        APT_MIRROR: ${APT_MIRROR:-mirrors.aliyun.com}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://repo.huaweicloud.com/repository/pypi/simple/}
+    image: nginxwebui:console
+    restart: unless-stopped
+    # 高权限直连宿主机：控制台在宿主机命名空间执行 nginx / systemctl / kill / ps，
+    # nginx 路径在页面中配置；不安装 nginx，也不通过环境变量注入宿主目录路径。
+    # 注意：privileged + 宿主根目录挂载等同于把宿主机控制权交给该容器，请仅在受信环境使用。
+    pid: host
+    network_mode: host
+    privileged: true
+    environment:
+      TZ: Asia/Shanghai
+      NGINXWEBUI_HOME: /app/data
+      # network_mode: host 下直接监听宿主机端口；如与宿主机 nginx 冲突请修改
+      NGINXWEBUI_PORT: "${NGINXWEBUI_PORT:-8080}"
+      NGINXWEBUI_HOST_MODE: "1"
+      # 数据目录在宿主机上的真实路径；默认根据 /proc/self/mountinfo 自动识别，仅识别失败时手填
+      NGINXWEBUI_HOST_DATA_DIR: "${NGINXWEBUI_HOST_DATA_DIR:-}"
+      # 首次启动可预置管理员；NGINXWEBUI_INIT_PASS 留空则首次打开页面时创建
+      NGINXWEBUI_INIT_ADMIN: ${NGINXWEBUI_INIT_ADMIN:-admin}
+      NGINXWEBUI_INIT_PASS: ${NGINXWEBUI_INIT_PASS:-}
+      # 远程 MySQL（取消注释并填写；不填则使用数据目录内 SQLite）
+      # NGINXWEBUI_DB_HOST: 10.0.0.10
+      # NGINXWEBUI_DB_PORT: "3306"
+      # NGINXWEBUI_DB_NAME: nginxwebui
+      # NGINXWEBUI_DB_USER: nginxwebui
+      # NGINXWEBUI_DB_PASSWORD: change-me
+    volumes:
+      # 数据目录映射到宿主机 ./data（SQLite / 证书 / 静态站点 / 应用内备份等）；直接备份该目录
+      - ${NGINXWEBUI_DATA_DIR:-./data}:/app/data
+      # 宿主机根文件系统挂载到 /host：仅供控制台读写宿主机 nginx 配置、证书、日志等文件；
+      # 命令通过 nsenter 在宿主机命名空间执行（nginx -t / reload / start / stop / 进程检测）
+      - /:/host

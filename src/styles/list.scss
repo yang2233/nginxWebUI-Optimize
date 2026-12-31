@@ -1,0 +1,579 @@
+/* =========================================================
+   列表页统一视觉：筛选/工具栏 + 表格 + 分页合并为一张大卡片
+   只作用于 ProTable 所在的页面，不影响配置上线、监控等页面。
+   ========================================================= */
+
+.content:has(.pro-list) {
+  padding: 20px 24px 28px;
+  background: transparent;
+}
+
+.page:has(.pro-list) {
+  gap: 0;
+}
+
+.page > .pro-list {
+  flex: 0 0 auto;
+  min-height: 0;
+}
+
+.pro-list {
+  --list-primary: #4f46e5;  --list-primary-hover: #4338ca;
+  --list-primary-soft: #eef2ff;
+  --list-line: #e5e7eb;
+  --list-line-soft: #f3f4f6;
+  --list-ink: #101828;
+  --list-ink-2: #475467;
+  --list-muted: #667085;
+  --list-faint: #98a2b3;
+  --el-color-primary: #4f46e5;
+  --el-color-primary-light-3: #818cf8;
+  --el-color-primary-light-5: #a5b4fc;
+  --el-color-primary-light-7: #c7d2fe;
+  --el-color-primary-light-8: #e0e7ff;
+  --el-color-primary-light-9: #eef2ff;
+  --el-color-primary-dark-2: #4338ca;
+}
+
+/* 旧版 ProTable 的全局类仍有同名样式，这里统一复位筛选区，避免把内边距/边框带回来 */
+.pro-list .pro-search {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+}
+
+/* ---------------- 搜索控件 ---------------- */
+.pro-list .pro-search .el-input__wrapper,
+.pro-list .pro-search .el-select__wrapper {
+  min-height: 34px;
+  padding: 0 10px;
+  background: #f7f9fc;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  box-shadow: none !important;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.pro-list .pro-search .el-input__wrapper:hover,
+.pro-list .pro-search .el-select__wrapper:hover {
+  background: #f3f6fa;
+}
+
+.pro-list .pro-search .el-input__wrapper.is-focus,
+.pro-list .pro-search .el-select__wrapper.is-focused,
+.pro-list .pro-search .el-select__wrapper:focus-within {
+  background: #fff;
+  border-color: rgba(79, 70, 229, 0.45);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1) !important;
+}
+
+.pro-list .pro-search .el-input__inner,
+.pro-list .pro-search .el-select__placeholder,
+.pro-list .pro-search .el-select__selected-item {
+  font-size: 12px;
+}
+
+.pro-list .pro-search .el-input__inner::placeholder {
+  color: #98a2b3;
+}
+
+.pro-list .pro-search .el-select__suffix,
+.pro-list .pro-search .el-input__suffix {
+  color: #98a2b3;
+}
+
+/* ---------------- 工具栏按钮 ---------------- */
+.pro-list .pro-toolbar .el-button {
+  height: 32px;
+  padding: 0 10px;
+  margin-left: 0;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #475467;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  box-shadow: none;
+  transition:
+    color 0.16s ease,
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.pro-list .pro-toolbar .el-button + .el-button {
+  margin-left: 0;
+}
+
+.pro-list .pro-toolbar .el-button:hover,
+.pro-list .pro-toolbar .el-button:focus-visible {
+  color: #101828;
+  background: #f5f7fa;
+  border-color: transparent;
+}
+
+.pro-list .pro-toolbar .el-button .el-icon {
+  color: #98a2b3;
+}
+
+.pro-list .pro-toolbar .el-button:hover .el-icon {
+  color: #475467;
+}
+
+.pro-list .pro-toolbar .el-button--primary {
+  color: #fff;
+  background: var(--list-primary);
+  border-color: var(--list-primary);
+  box-shadow: 0 1px 2px rgba(79, 70, 229, 0.24);
+}
+
+.pro-list .pro-toolbar .el-button--primary .el-icon {
+  color: #fff;
+}
+
+.pro-list .pro-toolbar .el-button--primary:hover,
+.pro-list .pro-toolbar .el-button--primary:focus-visible {
+  color: #fff;
+  background: var(--list-primary-hover);
+  border-color: var(--list-primary-hover);
+}
+
+.pro-list .el-button--primary:not(.is-link):not(.is-plain) {
+  --el-button-bg-color: #4f46e5;
+  --el-button-border-color: #4f46e5;
+  --el-button-hover-bg-color: #4338ca;
+  --el-button-hover-border-color: #4338ca;
+  --el-button-active-bg-color: #3730a3;
+  --el-button-active-border-color: #3730a3;
+}
+
+.pro-list .pro-toolbar .el-button--danger {
+  color: #b42318;
+  background: transparent;
+  border-color: transparent;
+}
+
+.pro-list .pro-toolbar .el-button--danger .el-icon {
+  color: #d92d20;
+}
+
+.pro-list .pro-toolbar .el-button--danger:hover,
+.pro-list .pro-toolbar .el-button--danger:focus-visible {
+  color: #b42318;
+  background: #fef3f2;
+  border-color: transparent;
+}
+
+.pro-list .pro-toolbar .el-button.is-disabled,
+.pro-list .pro-toolbar .el-button.is-disabled:hover {
+  color: #98a2b3;
+  background: transparent;
+  border-color: transparent;
+  opacity: 0.55;
+}
+
+.pro-list .pro-search .pro-query {
+  height: 32px;
+  padding: 0 10px;
+  color: #344054;
+  background: #fff;
+  border-color: #e4e8ef;
+}
+
+.pro-list .pro-search .pro-query:hover,
+.pro-list .pro-search .pro-query:focus-visible {
+  color: #101828;
+  background: #fafbfc;
+  border-color: #d0d5dd;
+}
+
+.pro-list .pro-search .pro-reset {
+  height: 32px;
+  padding: 0 8px;
+  color: #667085;
+  background: transparent;
+  border-color: transparent;
+}
+
+.pro-list .pro-search .pro-reset:hover,
+.pro-list .pro-search .pro-reset:focus-visible {
+  color: #344054;
+  background: #f5f7fa;
+}
+
+/* ---------------- 标签 ---------------- */
+.pro-list .el-tag {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  height: 19px;
+  padding: 0 8px;
+  font-size: 9.5px;
+  font-weight: 550;
+  line-height: 1;
+  color: #4b5563;
+  background: #f2f4f7;
+  border: 1px solid #e9ecf1;
+  border-radius: 999px;
+  --el-tag-bg-color: #f2f4f7;
+  --el-tag-border-color: #e9ecf1;
+  --el-tag-text-color: #4b5563;
+}
+
+.pro-list .el-tag.is-round {
+  border-radius: 999px;
+}
+
+.pro-list .el-tag--success {
+  color: #047857;
+  background: #ecfdf5;
+  border-color: #d1fadf;
+  --el-tag-bg-color: #ecfdf5;
+  --el-tag-border-color: #d1fadf;
+  --el-tag-text-color: #047857;
+}
+
+.pro-list .el-tag--warning {
+  color: #b54708;
+  background: #fffaeb;
+  border-color: #fedf89;
+  --el-tag-bg-color: #fffaeb;
+  --el-tag-border-color: #fedf89;
+  --el-tag-text-color: #b54708;
+}
+
+.pro-list .el-tag--danger {
+  color: #b42318;
+  background: #fef3f2;
+  border-color: #fee4e2;
+  --el-tag-bg-color: #fef3f2;
+  --el-tag-border-color: #fee4e2;
+  --el-tag-text-color: #b42318;
+}
+
+.pro-list .el-tag--info {
+  color: #475467;
+  background: #f8fafc;
+  border-color: #eaecf0;
+  --el-tag-bg-color: #f8fafc;
+  --el-tag-border-color: #eaecf0;
+  --el-tag-text-color: #475467;
+}
+
+.pro-list .el-tag--primary {
+  color: #4338ca;
+  background: #eef2ff;
+  border-color: #e0e7ff;
+  --el-tag-bg-color: #eef2ff;
+  --el-tag-border-color: #e0e7ff;
+  --el-tag-text-color: #4338ca;
+}
+
+/* ---------------- 多选框 ---------------- */
+.pro-list .el-checkbox__inner {
+  width: 15px;
+  height: 15px;
+  border-color: #cbd5e1;
+  border-radius: 4px;
+  transition:
+    border-color 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.pro-list .el-checkbox__inner:hover {
+  border-color: #98a2b3;
+}
+
+.pro-list .el-checkbox.is-checked .el-checkbox__inner,
+.pro-list .el-checkbox__input.is-indeterminate .el-checkbox__inner {
+  background: #4f46e5;
+  border-color: #4f46e5;
+}
+
+/* ---------------- 表格 ---------------- */
+.pro-list .pro-card .el-table {
+  --el-table-border-color: #f3f4f6;
+  --el-table-header-bg-color: #fafafa;
+  --el-table-row-hover-bg-color: #f9fafb;
+  --el-table-tr-bg-color: #fff;
+  font-size: 12px;
+  color: #344054;
+}
+
+.pro-list .pro-card .el-table th.el-table__cell {
+  height: 42px;
+  padding: 0;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #6b7280;
+  letter-spacing: 0.015em;
+  background: #fafafa;
+  border-bottom: 1px solid var(--list-line);
+}
+
+.pro-list .pro-card .el-table td.el-table__cell {
+  padding: 15px 0;
+  vertical-align: top;
+  border-bottom: 1px solid var(--list-line-soft);
+  transition: background-color 0.16s ease;
+}
+
+.pro-list .pro-card .el-table tr:last-child td.el-table__cell {
+  border-bottom: 0;
+}
+
+.pro-list .pro-card .el-table .cell {
+  padding: 0 12px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.pro-list .pro-card .el-table__inner-wrapper::before {
+  display: none;
+}
+
+.pro-list .pro-card .el-table__body tr:hover > td.el-table__cell {
+  background: #f9fafb !important;
+}
+
+.pro-list .pro-card .el-table__cell.el-table-fixed-column--left,
+.pro-list .pro-card .el-table__cell.el-table-fixed-column--right {
+  background: #fff;
+}
+
+.pro-list .pro-card th.el-table__cell.el-table-fixed-column--left,
+.pro-list .pro-card th.el-table__cell.el-table-fixed-column--right {
+  background: #fafafa;
+}
+
+.pro-list .pro-card tr:hover .el-table__cell.el-table-fixed-column--right,
+.pro-list .pro-card tr:hover .el-table__cell.el-table-fixed-column--left {
+  background: #f9fafb !important;
+}
+
+/* 已勾选行：与行悬停一致的常驻底纹（含固定列），鼠标移开后仍能看清选中了哪些数据 */
+.pro-list .pro-card .el-table__body tr.is-row-selected > td.el-table__cell,
+.pro-list .pro-card .el-table__body tr.is-row-selected > td.el-table__cell.el-table-fixed-column--left,
+.pro-list .pro-card .el-table__body tr.is-row-selected > td.el-table__cell.el-table-fixed-column--right {
+  background: #f9fafb !important;
+}
+
+.pro-list .pro-card .el-table__cell.el-table-fixed-column--right.is-last-column {
+  box-shadow: -10px 0 14px -14px rgba(16, 24, 40, 0.28);
+}
+
+/* 表格内文字按钮：默认低调，hover 才出现颜色 */
+.pro-list .pro-card .el-button.is-link {
+  min-height: 22px;
+  padding: 1px 3px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #98a2b3;
+}
+
+.pro-list .pro-card .el-button.is-link + .el-button.is-link {
+  margin-left: 0;
+}
+
+.pro-list .pro-card .el-button.is-link:hover,
+.pro-list .pro-card .el-button.is-link:focus-visible {
+  color: #4f46e5;
+}
+
+.pro-list .pro-card .el-button.is-link.el-button--warning {
+  color: #98a2b3;
+}
+
+.pro-list .pro-card .el-button.is-link.el-button--warning:hover {
+  color: #b54708;
+}
+
+.pro-list .pro-card .el-button.is-link.el-button--danger {
+  color: #98a2b3;
+}
+
+.pro-list .pro-card .el-button.is-link.el-button--danger:hover {
+  color: #b42318;
+}
+
+/* ---------------- 行操作图标 ---------------- */
+.pro-list .row-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.pro-list .row-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  font-size: 13px;
+  color: #b0b7c3;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  transition:
+    color 0.16s ease,
+    background-color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.pro-list .row-action:hover {
+  color: #475467;
+  background: #f3f5f8;
+}
+
+.pro-list .pro-card tr:hover .row-action {
+  color: #98a2b3;
+}
+
+.pro-list .pro-card tr:hover .row-action:hover {
+  color: #475467;
+  background: #f3f5f8;
+}
+
+.pro-list .row-action.danger:hover,
+.pro-list .pro-card tr:hover .row-action.danger:hover {
+  color: #d92d20;
+  background: #fef3f2;
+}
+
+.pro-list .row-action:active {
+  transform: scale(0.94);
+}
+
+.pro-list .row-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
+/* ---------------- 分页 ---------------- */
+.pro-list .pro-footer .el-pagination {
+  --el-pagination-button-height: 27px;
+  --el-pagination-button-width: 27px;
+  --el-pagination-font-size: 10.5px;
+  gap: 4px;
+  font-size: 10.5px;
+}
+
+.pro-list .pro-footer .el-pagination__sizes {
+  margin-right: 4px;
+}
+
+.pro-list .pro-footer .el-pagination__sizes .el-select {
+  width: 92px;
+}
+
+.pro-list .pro-footer .el-pagination__sizes .el-select__wrapper {
+  min-height: 27px;
+  padding: 0 8px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 5px;
+  box-shadow: none !important;
+}
+
+.pro-list .pro-footer .el-pagination__sizes .el-select__placeholder {
+  font-size: 10.5px;
+  color: #667085;
+}
+
+.pro-list .pro-footer .el-pagination.is-background .el-pager li,
+.pro-list .pro-footer .el-pagination.is-background .btn-prev,
+.pro-list .pro-footer .el-pagination.is-background .btn-next {
+  min-width: 27px;
+  height: 27px;
+  font-family: var(--mono, ui-monospace, Consolas, monospace);
+  font-size: 10.5px;
+  color: #667085;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 5px;
+  transition:
+    color 0.16s ease,
+    background-color 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.pro-list .pro-footer .el-pagination.is-background .el-pager li:hover,
+.pro-list .pro-footer .el-pagination.is-background .btn-prev:hover,
+.pro-list .pro-footer .el-pagination.is-background .btn-next:hover {
+  color: #344054;
+  border-color: #d0d5dd;
+  background: #fafbfc;
+}
+
+.pro-list .pro-footer .el-pagination.is-background .el-pager li.is-active {
+  color: #4338ca;
+  background: #eef2ff;
+  border-color: #e0e7ff;
+  font-weight: 600;
+}
+
+.pro-list .pro-footer .el-pagination.is-background .btn-prev:disabled,
+.pro-list .pro-footer .el-pagination.is-background .btn-next:disabled {
+  color: #cbd5e1;
+  background: #fff;
+  border-color: #eef1f5;
+}
+
+/* ---------------- 通用单元格 ---------------- */
+.pro-list .cell-strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #101828;
+}
+
+.pro-list .muted {
+  font-size: 11.5px;
+  color: #6b7280;
+}
+
+.pro-list .mono {
+  font-family: ui-monospace, Consolas, "Cascadia Code", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.pro-list .cell-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  .cell-strong {
+    font-weight: 600;
+  }
+
+  .muted,
+  .warn {
+    font-size: 10.5px;
+  }
+
+  .warn {
+    color: #b54708;
+  }
+}
+
+@media (max-width: 1024px) {
+  .content:has(.pro-list) {
+    padding: 16px 16px 22px;
+  }
+}
+
+@media (max-width: 760px) {
+  .content:has(.pro-list) {
+    padding: 12px 12px 18px;
+  }
+
+  .pro-list .pro-footer .el-pagination__sizes {
+    display: none;
+  }
+}

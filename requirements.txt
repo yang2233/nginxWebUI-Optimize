@@ -1,0 +1,17 @@
+# Python 重写版运行时依赖
+fastapi>=0.115
+python-multipart>=0.0.9
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0
+# 远程 MySQL 驱动（纯 Python，无需编译；密码插件 caching_sha2_password 依赖上面的 cryptography）
+PyMySQL>=1.1
+pydantic>=2.7
+pillow>=10.0
+psutil>=5.9
+cryptography>=42
+jsonpath-ng>=1.6
+itsdangerous>=2.1
+
+# 开发/测试
+pytest>=8.0
+httpx>=0.27

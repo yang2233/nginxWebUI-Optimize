@@ -1,0 +1,33 @@
+# --- 运行时数据 ---
+data/
+data.bak-*/
+
+# --- 前端 ---
+node_modules/
+dist/
+
+# --- Python ---
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.tmp/
+.env
+*.egg-info/
+
+# --- 构建产物 ---
+target/
+HELP.md
+
+# --- 编辑器 ---
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+/bin/
+/logs
+
+# --- 临时产物兜底（应放在 .tmp/）---
+nginxwebui-upload-*/
+pytest-of-*/

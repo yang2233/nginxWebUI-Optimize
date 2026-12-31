@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>nginxWebUI</title>
+    <script>
+      // 首屏前应用已保存的主题，避免深色模式下刷新时先闪一下浅色
+      try {
+        if (localStorage.getItem('nginxwebui:theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark'
+          document.documentElement.style.colorScheme = 'dark'
+        }
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/ui/assets/index-CrnF8nGK.js"></script>
+    <link rel="modulepreload" crossorigin href="/ui/assets/vue-dmf5knyG.js">
+    <link rel="stylesheet" crossorigin href="/ui/assets/index-DMZ5uh22.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>

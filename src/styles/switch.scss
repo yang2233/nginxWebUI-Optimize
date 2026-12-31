@@ -1,0 +1,88 @@
+/* =========================================================
+   全局开关：用 transform 驱动滑块，避免 left/width 动画的卡顿
+   ========================================================= */
+
+body .el-switch {
+  --switch-w: 40px;
+  --switch-h: 22px;
+  --switch-thumb: 18px;
+  --switch-travel: 18px;
+  --el-switch-on-color: #4f46e5;
+  --el-switch-off-color: #e4e8ef;
+
+  height: var(--switch-h);
+  line-height: var(--switch-h);
+}
+
+body .el-switch--small {
+  --switch-w: 34px;
+  --switch-h: 19px;
+  --switch-thumb: 15px;
+  --switch-travel: 15px;
+
+  height: var(--switch-h);
+  line-height: var(--switch-h);
+}
+
+body .el-switch .el-switch__core {
+  width: var(--switch-w);
+  min-width: var(--switch-w);
+  height: var(--switch-h);
+  background: var(--el-switch-off-color);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.035);
+  transition:
+    background-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+body .el-switch.is-checked .el-switch__core {
+  background: #4f46e5;
+  box-shadow: 0 2px 8px -4px rgba(79, 70, 229, 0.55);
+}
+
+body .el-switch .el-switch__core .el-switch__action {
+  top: 2px;
+  left: 2px;
+  width: var(--switch-thumb);
+  height: var(--switch-thumb);
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(16, 24, 40, 0.18),
+    0 1px 1px rgba(16, 24, 40, 0.06);
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.18s ease;
+  will-change: transform;
+}
+
+body .el-switch.is-checked .el-switch__core .el-switch__action {
+  left: 2px;
+  transform: translate3d(var(--switch-travel), 0, 0) scale(1);
+}
+
+body .el-switch .el-switch__core:active .el-switch__action {
+  transform: translate3d(0, 0, 0) scale(0.94);
+}
+
+body .el-switch.is-checked .el-switch__core:active .el-switch__action {
+  transform: translate3d(var(--switch-travel), 0, 0) scale(0.94);
+}
+
+body .el-switch.is-disabled {
+  opacity: 0.55;
+}
+
+body .el-switch__input:focus-visible ~ .el-switch__core {
+  outline: 2px solid rgba(79, 70, 229, 0.45);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .el-switch .el-switch__core,
+  body .el-switch .el-switch__core .el-switch__action {
+    transition-duration: 0.01ms !important;
+  }
+}

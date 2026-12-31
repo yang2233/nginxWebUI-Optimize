@@ -13,6 +13,7 @@
 ## 目录
 
 - [功能速览](#overview)
+- [界面预览](#screenshots)
 - [快速开始](#quick-start)
 - [界面与交互](#ui)
 - [功能说明](#features)
@@ -43,6 +44,25 @@
 | 日志与概览 | access / error 日志实时追踪、历史查询、跨轮转文件按日期筛选；资产统计（代理 / 负载均衡 / 站点 / 证书 / 访问控制等）；CPU / 内存 / 磁盘 / 证书状态监控 |
 | 账号与审计 | 登录验证码、单一 `admin` 超级管理员、首次启动引导、修改密码；操作记录保留 30 天 |
 | 界面体验 | 浅色 / 深色主题切换、统一单卡片列表、胶囊标签、行选中底纹、响应式抽屉侧栏、无障碍焦点样式 |
+
+<a id="screenshots"></a>
+## 界面预览
+
+> 截图仅用于展示界面：除「编辑反向代理与实时预览」外，其余均来自隔离演示环境与虚构域名（`*.example.com`）；该图已对背景中的真实域名及预览中的证书路径做脱敏处理。
+
+| 概览（浅色主题） | 概览（深色主题） |
+|:---:|:---:|
+| [![概览：运行状态、资产统计、证书到期与 CPU / 内存趋势](docs/screenshots/overview-light.png)](docs/screenshots/overview-light.png) | [![深色主题概览](docs/screenshots/overview-dark.png)](docs/screenshots/overview-dark.png) |
+
+**编辑反向代理与实时预览（分屏视图）**
+
+[![编辑反向代理与实时预览](docs/screenshots/proxy-edit-split.png)](docs/screenshots/proxy-edit-split.png)
+
+| 反向代理 | 配置上线（校验通过） |
+|:---:|:---:|
+| [![反向代理列表](docs/screenshots/reverse-proxy.png)](docs/screenshots/reverse-proxy.png) | [![配置上线](docs/screenshots/config-deploy.png)](docs/screenshots/config-deploy.png) |
+| **证书管理** | **负载均衡** |
+| [![证书管理](docs/screenshots/certificates.png)](docs/screenshots/certificates.png) | [![负载均衡](docs/screenshots/upstream.png)](docs/screenshots/upstream.png) |
 
 <a id="quick-start"></a>
 ## 快速开始
